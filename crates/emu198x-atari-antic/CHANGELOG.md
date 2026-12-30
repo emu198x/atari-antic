@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.1.2](https://github.com/emu198x/atari-antic/compare/emu198x-atari-antic-v0.1.1...emu198x-atari-antic-v0.1.2) - 2026-12-30
+
+### Performance
+
+- let the compiler fold ANTIC's per-cycle work into the machine's loop
+
 ## [0.1.1] - 2026-11-30
 
 ### Changed
