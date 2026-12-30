@@ -763,6 +763,7 @@ impl Antic {
     /// Clock scroll comparisons, NMIST and NMI sampling before the CPU slot.
     /// Altirra: DLI scroll sample at 6, status/early enable at 7, assertion
     /// at 8, late enable at 9; row progression uses the scroll value at 109.
+    #[inline]
     pub fn clock_nmi(&mut self, cycle: u16) {
         self.nmi_clocks = self.nmi_clocks.saturating_sub(1);
         match cycle {
@@ -1110,6 +1111,7 @@ impl Antic {
 
     /// Complete virtual reads after the machine has serviced the CPU bus pins
     /// for this slot. A virtual access does not own the bus or add a CPU tick.
+    #[inline]
     pub fn complete_virtual_dma(&mut self, bus: u8) -> Option<PlayfieldSample> {
         let wrote = self.live.virtual_write.take();
         if let Some(index) = wrote
